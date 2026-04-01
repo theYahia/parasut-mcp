@@ -1,12 +1,18 @@
 {
   "name": "@theyahia/parasut-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for Parasut accounting API (Turkey)",
+  "version": "1.0.1",
+  "description": "MCP server for Parasut — accounting, invoicing, e-fatura (Turkey)",
   "type": "module",
   "main": "dist/index.js",
-  "bin": { "parasut-mcp": "dist/index.js" },
-  "files": ["dist"],
-  "engines": { "node": ">=18.0.0" },
+  "bin": {
+    "parasut-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
@@ -25,11 +31,29 @@
     "typescript": "^5.7.0",
     "vitest": "^3.1.0"
   },
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "mcpName": "io.github.theYahia/parasut-mcp",
-  "keywords": ["mcp", "mcp-server", "model-context-protocol", "claude", "ai", "turkey-api", "parasut", "accounting", "invoicing", "typescript"],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "ai",
+    "turkey-api",
+    "parasut",
+    "accounting",
+    "invoicing",
+    "typescript",
+    "api",
+    "e-invoicing"
+  ],
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/theYahia/parasut-mcp.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theYahia/parasut-mcp.git"
+  },
   "homepage": "https://github.com/theYahia/parasut-mcp#readme",
   "author": "theYahia (https://github.com/theYahia)"
 }
