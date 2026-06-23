@@ -1,7 +1,7 @@
 {
   "name": "@theyahia/parasut-mcp",
-  "version": "1.0.1",
-  "description": "MCP server for Parasut — accounting, invoicing, e-fatura (Turkey)",
+  "version": "2.0.0",
+  "description": "MCP server for Parasut — accounting, invoicing, payments, e-fatura/e-arşiv (Turkey). OAuth 2.0 password grant.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -47,7 +47,11 @@
     "invoicing",
     "typescript",
     "api",
-    "e-invoicing"
+    "e-invoicing",
+    "e-fatura",
+    "e-arsiv",
+    "fatura",
+    "turkey"
   ],
   "license": "MIT",
   "repository": {

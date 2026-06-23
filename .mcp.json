@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "parasut": {
+      "command": "npx",
+      "args": ["-y", "@theyahia/parasut-mcp"],
+      "env": {
+        "PARASUT_CLIENT_ID": "",
+        "PARASUT_CLIENT_SECRET": "",
+        "PARASUT_USERNAME": "",
+        "PARASUT_PASSWORD": "",
+        "PARASUT_COMPANY_ID": ""
+      }
+    }
+  }
+}
