@@ -1,60 +1,47 @@
-export interface ParasutContact {
-  id: string;
-  type: string;
-  attributes: {
-    name: string;
-    email?: string;
-    phone?: string;
-    taxNumber?: string;
-    taxOffice?: string;
-    contactType: "customer" | "supplier";
-    city?: string;
-    district?: string;
-    address?: string;
-  };
+import type { z } from "zod";
+
+/**
+ * A single MCP tool: its name, description, Zod input schema and handler.
+ * Tool modules export an array of these; `index.ts` registers them in a loop,
+ * so the tool count is derived, never hardcoded.
+ */
+export interface ToolDef {
+  name: string;
+  description: string;
+  schema: z.ZodObject<z.ZodRawShape>;
+  // Handlers receive validated params (typed via z.infer at each module's call site).
+  handler: (params: any) => Promise<string>;
 }
 
-export interface ParasutSalesInvoice {
+/** A JSON:API resource object as Parasut returns it (JSON:API 1.0). */
+export interface ParasutResource {
   id: string;
   type: string;
-  attributes: {
-    invoiceNo?: string;
-    issueDate: string;
-    dueDate?: string;
-    netTotal: string;
-    grossTotal: string;
-    currency: string;
-    description?: string;
-  };
+  attributes?: Record<string, unknown>;
+  relationships?: Record<string, unknown>;
 }
 
-export interface ParasutPurchaseBill {
-  id: string;
-  type: string;
-  attributes: {
-    issueDate: string;
-    dueDate?: string;
-    netTotal: string;
-    grossTotal: string;
-    currency: string;
-  };
+/** Parasut list response wrapper. */
+export interface ParasutListResult {
+  data?: ParasutResource[];
+  included?: ParasutResource[];
+  meta?: ParasutListMeta;
 }
 
-export interface ParasutProduct {
-  id: string;
-  type: string;
-  attributes: {
-    name: string;
-    code?: string;
-    vatRate: string;
-    salesPrice?: string;
-    purchasePrice?: string;
-    unit: string;
-  };
+/** Pagination meta block on list responses. */
+export interface ParasutListMeta {
+  current_page?: number;
+  total_pages?: number;
+  total_count?: number;
 }
 
-export interface ParasutApiResponse {
-  data: unknown;
-  included?: unknown[];
-  meta?: { [key: string]: unknown };
+/** Parasut single-resource response wrapper. */
+export interface ParasutSingleResult {
+  data?: ParasutResource;
+  included?: ParasutResource[];
+}
+
+/** A JSON:API relationship reference: `{ data: { id, type } }`. */
+export interface RelationshipRef {
+  data: { id: string; type: string };
 }
