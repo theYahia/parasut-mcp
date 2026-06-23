@@ -66,7 +66,7 @@ async function startHttpTransport(port: number) {
   const httpServer = createServer(async (req, res) => {
     if (corsOrigin) {
       res.setHeader("Access-Control-Allow-Origin", corsOrigin);
-      res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, DELETE");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PATCH, DELETE");
       res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization");
     }
     if (req.method === "OPTIONS") {
