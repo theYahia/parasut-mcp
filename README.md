@@ -183,3 +183,6 @@ spec at [github.com/parasutcom/api-doc](https://github.com/parasutcom/api-doc).
 
 MIT
 
+---
+
+Telegram: [@vhodvai](https://t.me/vhodvai)
